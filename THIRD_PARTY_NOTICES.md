@@ -1,24 +1,12 @@
-# 第三方参考与许可声明
+# 来源与许可说明
 
-本项目中的**毕业论文正文模板**（`thesis/whu-math-thesis.cls` 及其页面示例）在版式规范与文档结构上参考了：
+论文模板改编自 [AaronComo/WHU-Bachelor-Thesis-Template](https://github.com/AaronComo/WHU-Bachelor-Thesis-Template/tree/63650f8711c8529f1eb292b34dd8252f46eaac6e)（武汉大学国家网络安全学院 2025 届版本，MIT License）。其上游为 [whu-thesis](https://github.com/whutug/whu-thesis)，原文档类署名 Copyright (c) 2019 Fing。
 
-- [AaronComo/WHU-Bachelor-Thesis-Template](https://github.com/AaronComo/WHU-Bachelor-Thesis-Template)
-  — 武汉大学**国家网络安全学院** 2025 届本科毕业论文模板，MIT License，Copyright (c) 2025 AaronComo。
-- [whu-thesis](https://github.com/whutug/whu-thesis) — 上述项目的上游模板，Copyright (c) 2019 Fing。
+本仓库使用了上游的论文文档类、章节示例、校名题字文件以及声明页。保留上游作者署名和下方 MIT 许可全文。校名题字用于论文封面和插图示例，相关标识权利归权利人所有。
 
-我们沿用其**学校通用版式**（页边距、字号、章节与目录样式，以及「封面—声明—中英文摘要—目录—正文—参考文献—致谢」的结构），
-并按**数学与统计学院**的需求重新实现了文档类与全部示例内容，主要改造包括：
+本项目的主要工作是根据武汉大学本科毕业论文（设计）任务书和开题报告表单制作 LaTeX 模板，提供三份文档共享的基本信息和独立的编译入口。正文调整涉及目录和关键词字体、图表题注、行距、脚注编号、手签扫描页、长字段换行、文献样式兼容和示例内容。旧版数学示例移至 examples/math。
 
-- 封面院系/专业预置为数学与统计学院及数学类专业，校徽改为可选文件（未复制参考项目的校徽图片）；
-- 章节骨架改为数学论文常用结构：绪论、预备知识、主要结果与证明、数值实验、总结与展望；
-- 新增按章编号的定理/定义/引理/推论/命题/例/注/证明环境与公式编号、主要符号表、数学常用宏；
-- 新增算法伪代码、三线表误差数据与 pgfplots 收敛曲线等数值实验示例；
-- 参考文献换成数学与数值分析方向的经典文献，沿用 natbib + gbt7714（BibTeX 后端）的 GB/T 7714 样式，不依赖 biber；
-- 字体改为 TeX Live 自带的 Fandol 中文 + TeX Gyre Termes 西文/数学字体，不依赖系统 Times New Roman。
-
-参考项目中的示例章节文字、原创性声明原文、网安方向文献与图片均**未复制**。
-
-按 MIT 许可证要求，保留其版权声明与许可全文：
+学校及学院的通知、表单和参考样张是格式核对依据。本项目未经学校或学院审核。项目自有部分未另行指定许可证。
 
 ---
 
@@ -43,8 +31,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-本项目自身未声明开源许可证。模板**未经学校或学院相关部门审核**，
-封面字段、声明措辞、页眉与格式要求请以学院当年下发的官方 Word 模板为准。

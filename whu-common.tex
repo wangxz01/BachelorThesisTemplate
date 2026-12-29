@@ -1,0 +1,37 @@
+% 由两份表单及论文类载入。这里不填写个人信息。
+\newcommand{\WHUfield}[2]{\expandafter\def\csname whu@#1\endcsname{#2}}
+\newcommand{\WHUvalue}[1]{\csname whu@#1\endcsname}
+\newcommand{\Title}[1]{\WHUfield{title}{#1}}
+\newcommand{\StudentName}[1]{\WHUfield{studentname}{#1}}
+\newcommand{\StudentID}[1]{\WHUfield{studentid}{#1}}
+\newcommand{\College}[1]{\WHUfield{college}{#1}}
+\newcommand{\Major}[1]{\WHUfield{major}{#1}}
+\newcommand{\Advisor}[1]{\WHUfield{advisor}{#1}}
+\newcommand{\AdvisorTitle}[1]{\WHUfield{advisortitle}{#1}}
+\newcommand{\GraduationDate}[1]{\WHUfield{date}{#1}}
+\providecommand{\RootDir}{}
+\input{\RootDir info.tex}
+\InputIfFileExists{\RootDir info.local.tex}{}{}
+
+% 优先选用学校指定字体。缺字族时保留本机 ctex 配置。
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}
+  \setCJKfamilyfont{zhsong}[AutoFakeBold=2.5,AutoFakeSlant=0.2]{SimSun}
+}{\typeout{WHU: using the ctex default Song family.}}
+\IfFontExistsTF{SimHei}{\setCJKfamilyfont{zhhei}{SimHei}}{}
+\IfFontExistsTF{FangSong}{\setCJKfamilyfont{zhfs}[AutoFakeBold=2]{FangSong}}{}
+\IfFontExistsTF{KaiTi}{\setCJKfamilyfont{zhkai}{KaiTi}}{}
+\IfFontExistsTF{Times New Roman}{\setmainfont{Times New Roman}}{%
+  \typeout{WHU: Times New Roman unavailable. Using TeX Gyre Termes.}
+  \setmainfont{texgyretermes-regular.otf}[
+    BoldFont=texgyretermes-bold.otf,ItalicFont=texgyretermes-italic.otf,
+    BoldItalicFont=texgyretermes-bolditalic.otf]}
+
+% 新版 gbt7714 显式选择 2015 版，兼容旧版 TeX Live。
+\RequirePackage{gbt7714}
+\newcommand{\WHUBibStyle}{%
+  \ifcsname bibstyle@gbt7714-2015-numeric\endcsname
+    \bibliographystyle{gbt7714-2015-numeric}%
+  \else
+    \bibliographystyle{gbt7714-numerical}%
+  \fi}

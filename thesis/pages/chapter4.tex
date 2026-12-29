@@ -1,63 +1,59 @@
-% 第 4 章 数值实验（以下为示例内容、示例数据，撰写论文时请替换）
-\chapter{数值实验}
+% 示例：程序代码、算法和绘图
+\chapter{代码、算法与绘图}
+\section{代码}
+\subsection{原样输出}
+在 \verb|verbatim| 环境中，换行和缩进都会保留。例如，下面的程序计算一组整数的平均值。
 
-\section{算法实现}
+\begin{verbatim}
+    values = [12, 16, 20]
+    print(sum(values) / len(values))
+\end{verbatim}
 
-取 $\Omega=(0,1)^2$，真解 $u(x,y)=\sin(\pi x)\sin(\pi y)$，右端项由式 \eqref{eq:model} 确定。
-在均匀三角形网格 $\mathcal{T}_h$ 上采用分片线性协调有限元，求解流程见算法 \ref{alg:fem}。
+\subsection{语法高亮}
+使用 \texttt{listings} 可以为代码加行号并标出关键字。将语言、字号和换行选项写在代码块前，同一章中的其他代码可以复用这些设置。
+\lstset{basicstyle=\ttfamily\small,keywordstyle=\bfseries,
+        showstringspaces=false,breaklines=true,numbers=left,numberstyle=\scriptsize,
+        frame=single,xleftmargin=2em,xrightmargin=1em}
+\begin{lstlisting}[language=Python]
+def mean(values):
+    if not values:
+        raise ValueError("empty sequence")
+    return sum(values) / len(values)
+\end{lstlisting}
 
-\begin{algorithm}[htbp]
-\caption{有限元求解流程（示例）}\label{alg:fem}
-\KwIn{网格 $\mathcal{T}_h$、右端项 $f$}
-\KwOut{数值解 $u_h$ 与误差 $\norm{u-u_h}_{L^2(\Omega)}$}
-组装刚度矩阵 $A$ 与载荷向量 $\vect{b}$\;
-施加齐次 Dirichlet 边界条件\;
-求解线性方程组 $A\vect{u}=\vect{b}$\;
-由 $\vect{u}$ 重构 $u_h$，并按式 \eqref{eq:l2} 计算误差\;
+\section{算法描述}
+算法~\ref{alg:mean} 描述了上述函数的主要计算步骤。伪代码说明输入、输出和计算过程，具体语法留给程序实现。
+
+\begin{algorithm}[H]
+  \KwIn{非空序列 $x_1,x_2,\ldots,x_n$}
+  \KwOut{序列的算术平均值}
+  $s\gets 0$\;
+  \For{$i\gets1$ \KwTo $n$}{
+    $s\gets s+x_i$\;
+  }
+  \Return{$s/n$}\;
+  \caption{计算序列均值}\label{alg:mean}
 \end{algorithm}
 
-\section{误差与收敛阶}
-
-表 \ref{tab:error} 列出了不同网格尺度下的自由度、$L^2$ 误差与收敛阶。
-表中数值仅用于演示三线表排版，并非真实计算结果。
-
-\begin{table}[htbp]
-\centering
-\caption{不同网格尺度下的误差与收敛阶（示例数据）}\label{tab:error}
-\begin{tabular}{cccc}
-\toprule
-$h$ & 自由度 & $\norm{u-u_h}_{L^2(\Omega)}$ & 收敛阶 \\
-\midrule
-$1/8$   & $81$   & $3.12\times10^{-2}$ & --   \\
-$1/16$  & $289$  & $7.94\times10^{-3}$ & $1.97$ \\
-$1/32$  & $1089$ & $2.01\times10^{-3}$ & $1.98$ \\
-$1/64$  & $4225$ & $5.06\times10^{-4}$ & $1.99$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-图 \ref{fig:conv} 在双对数坐标下给出了误差随 $h$ 的变化，
-虚线为参考斜率 $O(h^2)$，与第 3 章例中的理论预测一致。
+\section{绘图}
+图~\ref{fig:time} 使用 \texttt{pgfplots} 绘制。横轴和纵轴分别标明观测时间和温度，虚线表示三次观测的平均值。数据仅用于演示排版。
 
 \begin{figure}[htbp]
-\centering
-\begin{tikzpicture}
-\begin{loglogaxis}[
-  width=0.72\textwidth, height=0.46\textwidth,
-  xlabel={$h$}, ylabel={$L^2$ error},
-  grid=major, legend pos=north west,
-  xmin=0.01, xmax=0.2, ymin=1e-4, ymax=1e-1]
-\addplot[mark=*,blue] coordinates {
-  (0.125,0.0312) (0.0625,0.00794) (0.03125,0.00201) (0.015625,0.000506)};
-\addplot[dashed,red,domain=0.012:0.16] {2*x^2};
-\legend{Numerical error, $O(h^2)$}
-\end{loglogaxis}
-\end{tikzpicture}
-\caption{$L^2$ 误差的收敛曲线（示例）}\label{fig:conv}
+  \centering
+  \begin{tikzpicture}
+    \begin{axis}[width=.8\linewidth,height=6.2cm,
+        xlabel={时间（小时）},ylabel={温度（摄氏度）},
+        xmin=0,xmax=4,ymin=10,ymax=22,xtick={1,2,3},ytick={12,16,20},
+        grid=major,legend pos=north west,
+        tick label style={font=\zihao{5}},label style={font=\zihao{5}},
+        legend style={font=\zihao{5},draw=none}]
+      \addplot[black,thick,mark=*] coordinates {(1,12) (2,16) (3,20)};
+      \addplot[black,dashed,domain=0:4] {16};
+      \legend{观测值,平均值}
+    \end{axis}
+  \end{tikzpicture}
+  \caption{不同时刻的温度（示例数据）}\label{fig:time}
 \end{figure}
 
-\section{结果分析}
-
-由表 \ref{tab:error} 可见，随着 $h$ 减半，$L^2$ 误差约降至原来的 $1/4$，
-收敛阶稳定在 $2$ 附近，与命题 \ref{prop:cea} 结合插值估计得到的结论相符。
-误差主要来源于空间离散；若改用更高次单元或自适应网格，可进一步提高计算效率。
+\section{结语}
+将图表、公式和文献的编号交给排版工具，可以减少修改章节时逐项核对的工作量。定稿前仍需逐页查看实际输出，尤其要检查跨页表格、长公式、脚注及参考文献。

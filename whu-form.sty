@@ -1,152 +1,123 @@
-%% =====================================================================
-%% whu-form.sty
-%% 武汉大学本科毕业论文（设计）「任务书」「开题报告」LaTeX 模板公共样式
-%%
-%% 用法： \documentclass[UTF8,a4paper,zihao=-4,fontset=fandol]{ctexart}
-%%        \usepackage{whu-form}
-%% 编译： xelatex <filename>.tex   （需要 XeLaTeX + ctex 宏包）
-%%
-%% 依据原件整理：A4 纵向；标题黑体 18pt 居中；表格仿宋小四(12pt)；
-%% 页面与表格框线在各自的 .tex 中按原件单独设定。
-%% =====================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{whu-form}[2026/11/08 v1.0 WHU undergraduate thesis forms]
+\ProvidesPackage{whu-form}[2026/12/29 WHU undergraduate thesis forms]
+\RequirePackage{geometry,array,etoolbox,amsmath,amssymb,booktabs,caption}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{skins,breakable}
+\input{whu-common.tex}
 
-\RequirePackage{expl3}
-\RequirePackage{fontspec}
-\RequirePackage{geometry}
-\RequirePackage{array}
-\RequirePackage{etoolbox}
-\RequirePackage{amssymb}
-\RequirePackage{xcolor}
-
-%% ---------------------------------------------------------------------
-%% 1. 字体：默认使用 TeX Live 自带的 Fandol 仿宋 / 黑体（跨平台可靠）
-%%    原件为「正文仿宋、标题黑体」。若想改用系统字体，请在
-%%    \usepackage{whu-form} 之前写（示例为 Windows）：
-%%      \newcommand{\WHUFangFont}{仿宋}
-%%      \newcommand{\WHUHeiFont}{黑体}
-%%    macOS 可换为 Songti SC / STHeiti 等。
-%% ---------------------------------------------------------------------
-\providecommand{\WHUFangFont}{FandolFang-Regular.otf}
-\providecommand{\WHUHeiFont}{FandolHei-Regular.otf}
-\setCJKfamilyfont{whufs}{\WHUFangFont}
-\setCJKfamilyfont{whuht}{\WHUHeiFont}
-\newcommand{\whufs}{\CJKfamily{whufs}}
-\newcommand{\whuheiti}{\CJKfamily{whuht}}
-\AtBeginDocument{\whufs}
-
-%% ---------------------------------------------------------------------
-%% 2. 页面 / 表格通用参数（各 .tex 可覆盖）
-%% ---------------------------------------------------------------------
-\geometry{a4paper, top=2.54cm, bottom=2.54cm, left=3.17cm, right=3.17cm}
 \pagestyle{empty}
-\linespread{1.0}
+\linespread{1}
 \setlength{\parindent}{0pt}
 \setlength{\tabcolsep}{4pt}
-\setlength{\arrayrulewidth}{0.5pt}
-\setlength{\extrarowheight}{0pt}
-\renewcommand{\arraystretch}{1.0}
-
-%% ---------------------------------------------------------------------
-%% 3. 标题：原件为黑体 18pt 加粗居中（黑体本身即粗，故不用 \bfseries，
-%%    以免缺少 BoldFont 时产生警告）
-%% ---------------------------------------------------------------------
+\AtBeginDocument{\fangsong\zihao{-4}}
 \newcommand{\whutitle}[1]{%
-  \begin{center}
-    {\whuheiti\fontsize{18pt}{27pt}\selectfont #1}%
-  \end{center}
-  \vspace{0.4em}%
-}
+  \par{\centering\heiti\fontsize{18bp}{27bp}\selectfont #1\par}\vspace{16pt}}
 
-%% ---------------------------------------------------------------------
-%% 4. 可填写字段（在 .tex 顶部「填写区」用 \Title{...} 等赋值）
-%% ---------------------------------------------------------------------
-\newcommand{\WHUfield}[2]{\@namedef{whu@#1}{#2}}
-\newcommand{\WHUvalue}[1]{\@nameuse{whu@#1}}
-\newcommand{\whublank}[1]{\underline{\hspace{#1}\rule{0pt}{1ex}}}
-
-\WHUfield{title}{}
-\WHUfield{projectnature}{}
-\WHUfield{projecttype}{}
-\WHUfield{projectsource}{}
-\WHUfield{studentname}{}
-\WHUfield{studentid}{}
-\WHUfield{college}{}
-\WHUfield{major}{}
-\WHUfield{advisor}{}
-\WHUfield{advisortitle}{}
-\WHUfield{projectperiod}{\whublank{2.4em}\,年\,\whublank{1.4em}\,月\,至\,%
-  \whublank{2.4em}\,年\,\whublank{1.4em}\,月}
-\WHUfield{projectcontent}{}
-\WHUfield{referencelist}{}
-\WHUfield{schedule}{}
-
-\newcommand{\Title}[1]{\WHUfield{title}{#1}}
 \newcommand{\ProjectNature}[1]{\WHUfield{projectnature}{#1}}
 \newcommand{\ProjectType}[1]{\WHUfield{projecttype}{#1}}
 \newcommand{\ProjectSource}[1]{\WHUfield{projectsource}{#1}}
-\newcommand{\StudentName}[1]{\WHUfield{studentname}{#1}}
-\newcommand{\StudentID}[1]{\WHUfield{studentid}{#1}}
-\newcommand{\College}[1]{\WHUfield{college}{#1}}
-\newcommand{\Major}[1]{\WHUfield{major}{#1}}
-\newcommand{\Advisor}[1]{\WHUfield{advisor}{#1}}
-\newcommand{\AdvisorTitle}[1]{\WHUfield{advisortitle}{#1}}
 \newcommand{\ProjectPeriod}[1]{\WHUfield{projectperiod}{#1}}
 \newcommand{\ProjectContent}[1]{\WHUfield{projectcontent}{#1}}
 \newcommand{\ReferenceList}[1]{\WHUfield{referencelist}{#1}}
 \newcommand{\Schedule}[1]{\WHUfield{schedule}{#1}}
-
-%% 填写提示开关：\showhints 后，空白字段显示浅灰提示， submitting 前删掉即可
 \newif\ifwhuhints
-\whuhintsfalse
 \newcommand{\showhints}{\whuhintstrue}
 \newcommand{\hidehints}{\whuhintsfalse}
 \newcommand{\whufield}[2]{%
-  \@nameuse{whu@#1}%
-  \ifwhuhints
-    \ifcsempty{whu@#1}{{\color{gray}\scriptsize\,#2}}{}%
-  \fi
-}
+  \ifcsempty{whu@#1}{\ifwhuhints{\color{gray}\small #2}\fi}{\WHUvalue{#1}}}
+\newcommand{\whublank}[1]{\underline{\hspace{#1}}}
+\newcommand{\PrintPeriod}{\ifcsempty{whu@projectperiod}
+  {\whublank{3em}年\whublank{2em}月至\whublank{3em}年\whublank{2em}月}
+  {\WHUvalue{projectperiod}}}
 
-%% ---------------------------------------------------------------------
-%% 5. 复选框：\whuchk{\WHUvalue{projecttype}}{应用研究}
-%%    值与选项相同时自动打勾，否则留空（宽度不变）
-%% ---------------------------------------------------------------------
+% 表内文献无需另起标题。只在启用 BibTeX 的文档里写入样式。
+\newcommand{\FormBibliography}[1]{%
+  \renewcommand{\bibsection}{}%
+  \renewcommand{\bibfont}{\fangsong\zihao{-4}}%
+  \setlength{\bibsep}{2pt}%
+  \WHUBibStyle\nocite{#1}\bibliography{thesis/ref/refs}}
+
 \ExplSyntaxOn
-\cs_new_protected:Npn \whu_chk:nn #1#2
-  {
-    \mbox { （\str_if_eq:eeTF {#1} {#2} {$\checkmark$} {\phantom{$\checkmark$}}）#2 }
-    \allowbreak
-  }
-\newcommand{\whuchk}[2]{\whu_chk:nn{#1}{#2}}
+\newcommand{\whuchk}[2]{
+  \mbox{（\str_if_eq:eeTF{\WHUvalue{#1}}{#2}
+    {$\checkmark$}{\phantom{$\checkmark$}}）#2}\allowbreak
+}
 \ExplSyntaxOff
 
-%% ---------------------------------------------------------------------
-%% 6. 表格单元格：固定高度，模拟 Word 中的精确行高
-%%    \whulabel{高度}{标签}      居中 + 垂直居中
-%%    \whuvaluecell{高度}{内容}  左对齐 + 垂直居中
-%%    \whucontentcell{高度}{内容} 左对齐 + 内容顶端对齐
-%%    注意：三者外层对齐一律用 [c]，这样同一行各列的 height/depth 一致，
-%%    tabular 的行高才等于设定高度（混用 [t] 会把行高撑大约 100pt）。
-%% ---------------------------------------------------------------------
-\newcommand{\whulabel}[2]{\parbox[c][#1][c]{\linewidth}{\centering #2}}
-\newcommand{\whuvaluecell}[2]{\parbox[c][#1][c]{\linewidth}{#2}}
-\newcommand{\whucontentcell}[2]{\parbox[c][#1][t]{\linewidth}{#2}}
+% 前七行（开题报告为四行）使用最小行高。长题目、学院名和专业名可换行。
+\newlength{\whuA}
+\newlength{\whuB}
+\newlength{\whuC}
+\newlength{\whuD}
+\newlength{\whuMerged}
+\newlength{\whuRowHeight}
+\newlength{\whuDivider}
+\newcommand{\whucolumns}[4]{%
+  \setlength{\whuRowHeight}{#4}%
+  \setlength{\whuA}{\dimexpr #1\linewidth-2\tabcolsep-1.5\arrayrulewidth\relax}%
+  \setlength{\whuB}{\dimexpr #2\linewidth-2\tabcolsep-\arrayrulewidth\relax}%
+  \setlength{\whuC}{\dimexpr #3\linewidth-2\tabcolsep-\arrayrulewidth\relax}%
+  \setlength{\whuMerged}{\dimexpr\linewidth-\whuA-4\tabcolsep-3\arrayrulewidth\relax}%
+  \setlength{\whuD}{\dimexpr\whuMerged-\whuB-\whuC-4\tabcolsep-2\arrayrulewidth\relax}%
+  \setlength{\whuDivider}{#1\linewidth}}
+\newcommand{\whucell}[2]{\parbox[c]{#1}{\raggedright\vspace{2pt}\strut #2\strut\par\vspace{2pt}}}
+\newcommand{\whulabel}[1]{%
+  \rule[\dimexpr-.5\whuRowHeight+3pt\relax]{0pt}{\whuRowHeight}%
+  \parbox[c]{\whuA}{\centering #1}}
+\newcommand{\whufullrow}[2]{%
+  \whulabel{#1}&\multicolumn{3}{c|}{\whucell{\whuMerged}{#2}}\\\hline}
+\newcommand{\whupair}[4]{%
+  \whulabel{#1}&\whucell{\whuB}{\whufield{#2}{#1}}&
+  \parbox[c]{\whuC}{\centering #3}&\whucell{\whuD}{\whufield{#4}{#3}}\\\hline}
+\newcommand{\whupersonal}[1]{%
+  \whupair{学生姓名}{studentname}{学#1号}{studentid}%
+  \whupair{所在学院}{college}{专#1业}{major}%
+  \whupair{指导教师}{advisor}{职#1称}{advisortitle}}
+\newcommand{\TaskHeader}{%
+  \whucolumns{.143}{.353}{.187}{34pt}%
+  \noindent\begin{tabular}{|c|c|c|c|}\hline
+  \whufullrow{课题题目}{\whufield{title}{（填写课题题目）}}
+  \whufullrow{课题性质}{\whuchk{projectnature}{论文}\qquad\whuchk{projectnature}{设计}}
+  \whufullrow{课题类型}{\whuchk{projecttype}{理论研究}\whuchk{projecttype}{应用研究}%
+    \whuchk{projecttype}{实验研究}\whuchk{projecttype}{工程设计}\whuchk{projecttype}{产品开发}}
+  \whufullrow{课题来源}{\whuchk{projectsource}{教师科研选题}\quad
+    \whuchk{projectsource}{教师自主选题}\quad\whuchk{projectsource}{学生自主选题}}
+  \whupersonal{\enspace}
+  \end{tabular}\par}
+\newcommand{\ProposalHeader}{%
+  \whucolumns{.165}{.363}{.132}{28.35pt}%
+  \noindent\begin{tabular}{|c|c|c|c|}\hline
+  \whufullrow{题\enspace 目}{\whufield{title}{（填写题目）}}
+  \whupersonal{}
+  \end{tabular}\par}
 
-%% ---------------------------------------------------------------------
-%% 7. 开题报告正文分节（原件为跨 4 列的大单元格，内含六方面红色提示；
-%%    LaTeX 版改为可跨页的小节，标题即原提示文字）
-%% ---------------------------------------------------------------------
+% 相邻框线重合，分页时在新页重新画框。续页保留左栏标签。
+% 独立的竖直盒隔开 xeCJK 的段落钩子和 tcolorbox 的颜色分组。
+% 解包后各段仍可在页尾拆分。
+\newbox\whuBody
+\tcbset{whuform/.style={
+  enhanced jigsaw,breakable,sharp corners,boxrule=\arrayrulewidth,
+  colback=white,colframe=black,boxsep=0pt,
+  before={\par\nointerlineskip\vskip-\dimexpr\arrayrulewidth+\lineskip\relax\noindent},
+  after={\par},top=6pt,bottom=6pt,left=6pt,right=6pt,
+  pad at break*=6pt,lines before break=3,
+  toprule at break=\arrayrulewidth,bottomrule at break=\arrayrulewidth,
+  skin first=enhanced jigsaw,skin middle=enhanced jigsaw,skin last=enhanced jigsaw,
+  after upper={\par\egroup\unvbox\whuBody},
+  before upper={\setbox\whuBody=\vbox\bgroup\fangsong\zihao{-4}\setlength{\parindent}{0pt}\emergencystretch=2em}}}
+\newtcolorbox{taskrow}[2]{whuform,
+  height from=#2 to \textheight,left=\whuDivider+5pt,
+  topsep at break=6pt,bottomsep at break=6pt,
+  overlay={%
+    \draw[line width=\arrayrulewidth]
+      ([xshift=\whuDivider]frame.north west)--([xshift=\whuDivider]frame.south west);
+    \node[inner sep=0pt,align=center,font=\fangsong\zihao{-4}]
+      at ([xshift=.5\whuDivider]frame.west) {#1};}}
+\newtcolorbox{proposalbody}{whuform,fontupper={\linespread{1.32}\selectfont},left=10pt,right=10pt,top=10pt,bottom=10pt}
 \newcommand{\proposalpart}[2]{%
-  \par\vspace{0.8em}%
-  {\whuheiti\fontsize{14pt}{21pt}\selectfont #1}\par
-  \vspace{0.2em}%
-  #2\par
-  \ifwhuhints
-    \ifblank{#2}{{\color{gray}\scriptsize（在此填写本部分内容）}}{}%
-  \fi
-  \ifblank{#2}{\vspace{3em}}{}%
-}
-
+  \par\addvspace{.65em}%
+  {\heiti\zihao{-4}#1\par}\nobreak\vspace{3pt}%
+  \ifblank{#2}{%
+    \ifwhuhints{\color{gray}\small（在此填写本部分内容）\par}\fi
+    \vspace{3em}}{#2\par}}
 \endinput

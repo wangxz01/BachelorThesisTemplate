@@ -1,158 +1,104 @@
-# BachelorThesisTemplate
+# 武汉大学本科毕业论文（设计）LaTeX 模板
 
-武汉大学**数学与统计学院**本科毕业论文全套 LaTeX 模板，包含三份可直接编译的文档：
+一份基本信息，三份独立的 PDF。论文沿用 [AaronComo 的网安版模板](https://github.com/AaronComo/WHU-Bachelor-Thesis-Template)，本项目主要补充任务书和开题报告，并统一三份文档的填写方式。
 
-- **任务书** `taskbook.tex` —— 按学院 Word 表单还原的一页表格
-- **开题报告** `proposal.tex` —— 信息表 + 六方面正文骨架
-- **毕业论文正文** `thesis/main.tex` —— 数院版论文模板：封面、原创性声明、中英文摘要、目录、主要符号表、数学定理与证明、数值实验、GB/T 7714 参考文献、致谢、附录
+本项目为非官方模板。已核对计算机学院和数学与统计学院 2027 届的两份 Word 表单，两个学院发放的对应文件逐字节一致。其他学院可使用同一套填写方式，提交前请核对本学院最新表单和接收格式。
 
-## 预览
+| 文档 | 编辑入口 | 示例 PDF |
+| --- | --- | --- |
+| 任务书 | [taskbook.tex](taskbook.tex) | [查看任务书](taskbook.pdf) |
+| 开题报告 | [proposal.tex](proposal.tex) | [查看开题报告](proposal.pdf) |
+| 毕业论文 | [thesis/main.tex](thesis/main.tex) 和 [各章内容](thesis/pages/) | [查看完整论文](thesis/main.pdf) |
 
 | 任务书 | 开题报告 |
 | :---: | :---: |
-| ![任务书](preview/taskbook.png) | ![开题报告](preview/proposal.png) |
-| **论文封面** | **定理与证明页** |
-| ![论文封面](preview/thesis-cover.png) | ![定理与证明](preview/thesis-math.png) |
+| [![任务书](preview/taskbook.png)](taskbook.pdf) | [![开题报告](preview/proposal.png)](proposal.pdf) |
+| 论文封面 | 论文内页 |
+| [![封面](preview/thesis-cover.png)](thesis/main.pdf) | [![内页](preview/thesis-body.png)](thesis/main.pdf) |
 
-表单两份各 1 页 A4；论文正文示例为 17 页。仓库中附有编译好的 `taskbook.pdf`、`proposal.pdf` 和 `thesis/main.pdf`。
+## 开始使用
 
-## 项目结构
+1. 下载并解压整个项目，保留目录结构。
+2. 修改 [info.tex](info.tex) 中的题目、姓名、学号、学院、专业、导师、职称和年月。
+3. 打开所需的文档，替换示例内容。三份文档可以分别编译。
+4. 使用 **XeLaTeX**。本地推荐用带有中文宏包的完整 TeX Live 或 MacTeX，配合 `latexmk` 自动运行 BibTeX 和交叉引用所需的多轮编译。
 
-| 路径 | 说明 |
-| --- | --- |
-| `whu-form.sty` | 两份表单的公共样式：字体、字段、勾选框、固定行高单元格 |
-| `taskbook.tex` / `proposal.tex` | 任务书、开题报告 |
-| `thesis/whu-math-thesis.cls` | **数院版论文文档类**（版式、定理环境、数学宏、封面/声明/摘要） |
-| `thesis/main.tex` | 论文主文件，顶部为填写区，用 `\include` 组织各章 |
-| `thesis/pages/` | 摘要、符号表、第 1–5 章、致谢、附录 |
-| `thesis/ref/refs.bib` | 参考文献库（BibTeX） |
-| `thesis/figures/` | 图片目录；放入 `whulogo.pdf` 可在封面自动插入校徽 |
-| `preview/` | 预览图 |
-| `Makefile` / `.gitignore` | 一键编译；忽略 LaTeX 中间产物 |
-| `THIRD_PARTY_NOTICES.md` | 参考项目与 MIT 许可声明 |
+在项目根目录运行以下命令，可按需选择其中一条。
 
-> 两份表单的 `.tex` 必须与 `whu-form.sty` 同目录；论文正文请在 `thesis/` 目录内编译（章节与文献库使用相对路径）。
-
-## 环境要求
-
-- **TeX Live 2025 / MacTeX 2025**（完整版），引擎用 **XeLaTeX**；论文正文还需要 `bibtex`
-- 主要宏包：`ctex`、`fontspec` / `unicode-math`、`geometry`、`fancyhdr`、`tocloft`、`amsmath` / `amsthm` / `mathtools`、`pgfplots`、`algorithm2e`、`booktabs`、`natbib` + `gbt7714`、`hyperref`
-- 字体：中文 **Fandol**（宋/黑/仿宋/楷），西文与数学 **TeX Gyre Termes** —— 均随 TeX Live 提供，无需安装系统字体，Windows / macOS / Overleaf 通用
-
-macOS 上 MacTeX 的命令行通常不在 PATH 中，先执行：
-
-```bash
-export PATH="/Library/TeX/texbin:$PATH"
+```sh
+latexmk -xelatex -halt-on-error taskbook.tex
+latexmk -xelatex -halt-on-error proposal.tex
+latexmk -cd -xelatex -halt-on-error thesis/main.tex
 ```
 
-## 编译指令（XeLaTeX）
+有 GNU Make 时可用 `make` 编译全部，或用 `make forms`、`make thesis` 分别编译。用 `make clean` 清理中间文件，`make distclean` 还会移除三个生成的 PDF。
 
-### ① 任务书 / 开题报告
+使用 Overleaf 时，上传整个项目，选择 XeLaTeX，并将上表对应的 .tex 文件设为主文档。只下载单个 .tex 会缺少公共样式、字库配置或图片。
 
-```bash
-xelatex taskbook.tex
-xelatex proposal.tex
-```
+**个人信息**　如果希望保留默认示例，可将 `info.tex` 复制为同目录的 `info.local.tex` 后填写。后者优先，默认被 Git 忽略。生成的 PDF 会包含填写的信息并覆盖示例文件，分享或提交代码前请检查 PDF 和预览图。
 
-无目录和交叉引用，各一次即可。推荐的干净编译（中间产物进 `build/`）：
+## 任务书
 
-```bash
-mkdir -p build
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=build taskbook.tex
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=build proposal.tex
-```
+指导教师可在 [taskbook.tex](taskbook.tex) 顶部选择课题性质、类型和来源。选项文字与注释一致时会自动打勾。课题时间留空可生成手写横线。
 
-### ② 毕业论文正文（数院版）
+- `\ProjectContent{...}` 填课题内容及要求，`\Schedule{...}` 填具体进度，段落之间用空行或 `\par`。
+- `\ReferenceList{...}` 可直接写文献，也可采用下方 BibTeX 用法。样例只列两条以展示排版，原表建议 20 篇以上，其中外文文献不低于 2 篇。
+- 任务书保留原表十行。后三栏会根据内容增高，长内容可分页，续页重复左侧栏名。
 
-**推荐**用 `latexmk`，它会自动完成 `xelatex → bibtex → xelatex` 的多轮编译（目录、交叉引用、参考文献需要多轮）：
+## 开题报告
 
-```bash
-cd thesis
-latexmk -xelatex -interaction=nonstopmode -halt-on-error main.tex
-```
+[proposal.tex](proposal.tex) 的四行信息表下方是一个可跨页的通栏正文框。六项内容分别填在 `\proposalpart{小节名称}{正文}` 的第二个参数中。保留空花括号可以留出手写空间。取消 `\showhints` 的注释可查看空白提示。
 
-手动等价的四步：
-
-```bash
-cd thesis
-xelatex main.tex
-bibtex main
-xelatex main.tex
-xelatex main.tex
-```
-
-> 参考文献采用 **BibTeX 后端**（`natbib` + `gbt7714` 的 GB/T 7714 数值样式），**不需要 biber** —— 部分 macOS 上 TeX Live 的 biber 二进制可能无法正常启动。Overleaf 请把 Compiler 设为 XeLaTeX、主文件设为 `thesis/main.tex`。
-> 不带 `-output-directory` 编译会覆盖仓库里附带的示例 PDF，提交前请留意 `git status`。
-
-### ③ Makefile
-
-```bash
-make            # 三份 PDF 全部生成
-make forms      # 仅任务书 + 开题报告
-make thesis     # 仅论文正文（latexmk 自动调 bibtex）
-make clean      # 清理中间文件（保留 PDF）
-make distclean  # 连 PDF 一起删除
-```
-
-**其他平台**：Windows 用 TeX Live 命令行或把 TeXstudio / WinEdt 的编译器设为 XeLaTeX；建议保持 ASCII 文件名与路径。
-
-## 填写方法
-
-### 表单
-
-打开 `taskbook.tex` / `proposal.tex`，只改顶部「填写区」：`\Title{}`、`\StudentName{}`、`\StudentID{}`、`\College{}`、`\Major{}`、`\Advisor{}`、`\AdvisorTitle{}`；任务书另有 `\ProjectNature{}`、`\ProjectType{}`、`\ProjectSource{}`、`\ProjectPeriod{}`、`\ProjectContent{}`、`\ReferenceList{}`、`\Schedule{}`，三组「（）」选项会按填入的值自动打勾。开题报告正文写在文末六个 `\proposalpart{标题}{内容}` 里。`\showhints` 可开启灰色填写提示；自定义表单字体见 `.tex` 内注释。
-
-### 论文正文
-
-`thesis/main.tex` 顶部填写区：
+正文支持公式、引文和图表。框内请直接插入图片或表格，配合 `\captionof` 编号。一个 `minipage` 需要放得进单页，可按下例让题注和表格保持在一起。
 
 ```latex
-\ctitle{一类椭圆型方程有限元方法的误差估计}
-\cschool{数学与统计学院}
-\cmajor{数学与应用数学}     % 亦可：信息与计算科学 / 统计学
-\cauthor{张三}
-\cnumber{2022300000000}
-\cadvisor{李四\quad 教授}
-\cdate{二〇二七年五月}
+\begin{minipage}{\linewidth}
+  \centering
+  \captionof{table}{阶段安排}
+  \begin{tabular}{ll}
+    \toprule
+    阶段 & 工作内容 \\
+    \midrule
+    第一阶段 & 文献调研 \\
+    第二阶段 & 实验与分析 \\
+    \bottomrule
+  \end{tabular}
+\end{minipage}
 ```
 
-章节在 `thesis/pages/chapter1.tex`–`chapter5.tex`（绪论、预备知识、主要结果与证明、数值实验、总结与展望）；摘要在 `abstract.tex`，符号表在 `symbols.tex`，文献在 `ref/refs.bib` 并用 `\cite{}` 引用。调试单章可在导言区用 `\includeonly{pages/chapter3}`。
+## 使用同一个文献库
 
-**数院专用排版速查**
+三份文档共用 [thesis/ref/refs.bib](thesis/ref/refs.bib)，各自独立编号。论文正文使用 `\cite{liu2013}` 生成上标，讨论某篇文献时可写 `文献\rawcite{lamport1994}`。参考文献按 GB/T 7714—2015 顺序编码制排版。
 
-| 需求 | 写法 |
-| --- | --- |
-| 定理类环境 | `\begin{theorem}[名称]`、`definition` / `lemma` / `corollary` / `proposition` / `example` / `remark`，均按章编号 |
-| 证明 | `\begin{proof}…\end{proof}`，自动带证毕方块 |
-| 公式 | `\begin{equation}\label{eq:x}…\end{equation}` + `\eqref{eq:x}`，按章编号如 (3.1) |
-| 常用宏 | `\R \N \Z \Q \C \E \Prob`、`\norm \abs \inner \vect \dd`、`\argmin \argmax \supp \dist \diag \tr \rank \sgn \spann` |
-| 三线表 / 收敛图 | `booktabs` + `pgfplots`，示例见 `chapter4.tex` |
-| 算法伪代码 | `algorithm2e`，示例见 `chapter4.tex` |
+任务书中，将手写列表替换为
 
-## 数院改造说明
+```latex
+\ReferenceList{\FormBibliography{liu2013,lamport1994}}
+```
 
-论文正文的版式规范参考了 [AaronComo/WHU-Bachelor-Thesis-Template](https://github.com/AaronComo/WHU-Bachelor-Thesis-Template)（**国家网络安全学院** 2025 届版，MIT 许可）。参考项目的示例章节是 LaTeX 使用说明、参考文献为网安方向，我们保留其**学校通用版式**（页边距、字号、章节/目录样式与文档结构），并按数学与统计学院需求重新实现：
+开题报告中，将第六节替换为
 
-- 封面院系/专业预置为数院与数学类专业；校徽改为可选文件，未复制参考项目的校徽图片
-- 章节骨架改为数学论文结构，示例内容换成椭圆型方程有限元方法（变分形式、Lax–Milgram、Céa 引理、误差估计）
-- 新增按章编号的定理/证明环境与公式编号、**主要符号表**、数学常用宏
-- 新增算法伪代码、三线表误差数据与 pgfplots 收敛曲线等数值实验示例
-- 参考文献换成数学/数值分析经典文献，改用 BibTeX 后端的 GB/T 7714 样式
-- 字体改为 TeX Live 自带字体，不依赖系统 Times New Roman；声明措辞请以学院官方文本为准
+```latex
+\proposalpart{六、主要参考文献}{\FormBibliography{liu2013,lamport1994}}
+```
 
-版权声明与 MIT 许可全文见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+上述写法会列出指定的文献及文中已引用的条目。每份表单只调用一次 `\FormBibliography`。切换文献方式后重新运行 `latexmk`。
 
-## 常见问题
+## 论文与定稿
 
-- **biber 报错 / `Object @page.N already defined`**：前者本模板用 `bibtex`，无需 biber；后者是 xdvipdfmx 的无害警告，PDF 正常。
-- **`Illegal unit of measure (pt inserted)`**：多为 `\\` 后直接写 `[2]` 被当成可选长度参数，用 `\par` 换行或写 `{}[2]` 隔断。
-- **表格跑到第二页**：表单 `.sty` 中同一行单元格都用 `\parbox[c][H][…]`，混用 `[t]` 会撑高行高。
-- **中文显示为方框**：确认用 XeLaTeX，文档类保持 `UTF8` 与 `fontset=fandol`。
-- **`\square` 未定义**：`unicode-math` 下无该命令，证毕符号已改用 `amsthm` 默认的空心方块。
-- **找不到字体**：精简安装的 TeX Live 请补 `texlive-lang-chinese`、`fandol`、`tex-gyre`、`tex-gyre-math`。
+- [正文文档类](thesis/whu-bachelor-style.cls) 负责封面、声明、摘要、目录、章节、图表和页码。示例演示常见写法，正式使用时请替换摘要、章节、文献、致谢和附录。末页是印刷用空白封底。
+- 数学方向的旧示例保存在 [examples/math](examples/math/)。取消 [main.tex](thesis/main.tex) 中 `\mathexampletrue` 的注释即可切换。示例仍从公共信息中读取封面，题目需自行填写。
+- 按学校要求打印声明页，作者和指导教师手写签字后扫描为 PDF。将扫描件存为 `thesis/figures/statement-signed.pdf`，在主文件中启用 `\SignedStatement{statement-signed.pdf}`。它将替换空白声明页。请核对扫描件清晰度和摘要起始页码。
+- 封面使用学校参考样张中的校名题字样式。定稿及附件不要添加校名水印、校徽、公章或二维码等标记。
 
-## 说明
+## 字体与依赖
 
-- 仓库中的题目、姓名、误差数据、图形与文献均为**示例/占位内容**，提交前请全部替换。
-- 两份原始 Word 表单与官方校徽未包含在本仓库；字段、措辞与格式请以学院当年下发的最新版本为准。
-- 模板**未经学校或学院相关部门审核**；本项目自身未指定开源许可证。
+优先使用宋体、黑体、仿宋、楷体及 Times New Roman。找不到对应字体时采用本机 ctex 的中文字体配置和 TeX Gyre Termes 西文字体。替代字体可能改变断行和分页，正式提交前请在装有要求字体的环境中复核。
+
+两份表单使用 [whu-form.sty](whu-form.sty)，公共字段、字体和文献样式见 [whu-common.tex](whu-common.tex)。精简安装需补齐 `ctex`、`xeCJK`、`tcolorbox`、`tikzfill`、`gbt7714`、`latexmk` 等。正文还使用 `pdfpages`、`perpage`（bigfoot）、`ntheorem`、`txfonts`、`pgfplots`、`algorithm2e` 等宏包。
+
+## 依据与致谢
+
+校级依据为《武汉大学本科毕业论文（设计）书写印制规范（2024 年版）》及同版参考模板。2027 届附件来自计算机学院学生通知和[数学与统计学院通知](https://maths.whu.edu.cn/content.jsp?urltype=news.NewsContentUrl&wbtreeid=1020&wbnewsid=170412)（校园网）。仓库不附带学院原始通知包。
+
+感谢 [AaronComo](https://github.com/AaronComo/WHU-Bachelor-Thesis-Template) 和 [whu-thesis](https://github.com/whutug/whu-thesis)。改动范围及上游许可全文见 [第三方声明](THIRD_PARTY_NOTICES.md)。

@@ -3,6 +3,7 @@
 *.log
 *.out
 *.toc
+*.thm
 *.lof
 *.lot
 *.fls
@@ -31,6 +32,11 @@ build/
 !taskbook.pdf
 !proposal.pdf
 !thesis/main.pdf
+!thesis/figures/whulogo.pdf
+
+# 签字扫描件及本地信息
+thesis/figures/statement-signed.*
+info.local.tex
 
 # 系统与编辑器
 .DS_Store

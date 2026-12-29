@@ -1,29 +1,21 @@
-# BachelorThesisTemplate —— 一键编译
-# make / make forms / make thesis / make clean / make distclean
-ENGINE     := xelatex
-FLAGS      := -interaction=nonstopmode -halt-on-error
-FORM_TEX   := taskbook.tex proposal.tex
-FORM_PDF   := $(FORM_TEX:.tex=.pdf)
-FORM_STY   := whu-form.sty
-THESIS_DIR := thesis
+# latexmk 追踪 info.tex、章节和文献的变化，按需运行 BibTeX。
+LATEXMK ?= latexmk
+FLAGS = -xelatex -interaction=nonstopmode -halt-on-error -file-line-error
 
-.PHONY: all forms thesis clean distclean
-
+.PHONY: all forms taskbook proposal thesis clean distclean
 all: forms thesis
+forms: taskbook proposal
 
-forms: $(FORM_PDF)
+taskbook proposal:
+	$(LATEXMK) $(FLAGS) $@.tex
 
-%.pdf: %.tex $(FORM_STY)
-	$(ENGINE) $(FLAGS) $<
-
-# 论文正文：latexmk 自动完成 xelatex → bibtex → xelatex 多轮编译
 thesis:
-	cd $(THESIS_DIR) && latexmk -xelatex $(FLAGS) main.tex
+	cd thesis && $(LATEXMK) $(FLAGS) main.tex
 
 clean:
-	rm -f *.aux *.log *.out *.xdv *.fls *.fdb_latexmk *.synctex.gz missfont.log
-	cd $(THESIS_DIR) && latexmk -c main.tex >/dev/null 2>&1 || true
+	$(LATEXMK) -c taskbook.tex proposal.tex
+	cd thesis && $(LATEXMK) -c main.tex
+	$(RM) thesis/main.thm
 
 distclean: clean
-	rm -f $(FORM_PDF)
-	cd $(THESIS_DIR) && latexmk -C main.tex >/dev/null 2>&1 || true
+	$(RM) taskbook.pdf proposal.pdf thesis/main.pdf
