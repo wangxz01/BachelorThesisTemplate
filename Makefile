@@ -2,7 +2,7 @@
 LATEXMK ?= latexmk
 FLAGS = -xelatex -interaction=nonstopmode -halt-on-error -file-line-error
 
-.PHONY: all forms taskbook proposal thesis clean distclean
+.PHONY: all forms taskbook proposal thesis previews clean distclean
 all: forms thesis
 forms: taskbook proposal
 
@@ -11,6 +11,10 @@ taskbook proposal:
 
 thesis:
 	cd thesis && $(LATEXMK) $(FLAGS) main.tex
+
+# 仅发布示例时手动调用，避免把个人信息写入公开预览图。
+previews:
+	python3 scripts/update_previews.py
 
 clean:
 	$(LATEXMK) -c taskbook.tex proposal.tex

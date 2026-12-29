@@ -10,11 +10,13 @@
 | 开题报告 | [proposal.tex](proposal.tex) | [查看开题报告](proposal.pdf) |
 | 毕业论文 | [thesis/main.tex](thesis/main.tex) 和 [各章内容](thesis/pages/) | [查看完整论文](thesis/main.pdf) |
 
+## 示例预览
+
 | 任务书 | 开题报告 |
 | :---: | :---: |
-| [![任务书](preview/taskbook.png)](taskbook.pdf) | [![开题报告](preview/proposal.png)](proposal.pdf) |
-| 论文封面 | 论文内页 |
-| [![封面](preview/thesis-cover.png)](thesis/main.pdf) | [![内页](preview/thesis-body.png)](thesis/main.pdf) |
+| [![任务书](preview/taskbook-55ba802d1155.png)](taskbook.pdf) | [![开题报告](preview/proposal-4d7c34a8675e.png)](proposal.pdf) |
+| **论文封面** | **论文内页 · 绘图与结语** |
+| [![封面](preview/thesis-cover-7276e36ff09b.png)](thesis/main.pdf) | [![内页](preview/thesis-body-d927a1c3b2e7.png)](thesis/main.pdf) |
 
 ## 开始使用
 
